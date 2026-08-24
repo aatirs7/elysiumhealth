@@ -1,19 +1,23 @@
-import { useAuth } from "@clerk/expo";
 import { Redirect } from "expo-router";
-import { View , ActivityIndicator } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, View } from "react-native";
+import { hasPin } from "@/lib/pin";
 import { theme } from "@/theme/tokens";
 
 /**
  * Boot gate.
  *
- * Clerk rehydrates its session from the token cache asynchronously, so this
- * waits rather than redirecting on a not yet loaded state. Redirecting early
- * would bounce a signed in user to the sign in screen on every cold launch.
+ * The keychain read is fast but not synchronous, so this waits rather than
+ * guessing. Guessing wrong would flash the wrong screen on every cold launch.
  */
 export default function Index() {
-  const { isLoaded, isSignedIn } = useAuth();
+  const [ready, setReady] = useState(false);
 
-  if (!isLoaded) {
+  useEffect(() => {
+    hasPin().then(() => setReady(true));
+  }, []);
+
+  if (!ready) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: theme.colors.bg }}>
         <ActivityIndicator color={theme.colors.accent} />
@@ -21,5 +25,6 @@ export default function Index() {
     );
   }
 
-  return <Redirect href={isSignedIn ? "/(tabs)" : "/sign-in"} />;
+  // The lock screen decides for itself whether to set or check a PIN.
+  return <Redirect href="/lock" />;
 }

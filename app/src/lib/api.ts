@@ -1,16 +1,10 @@
-import { getClerkInstance } from "@clerk/expo";
-
 /**
  * The transport. Every request in the app goes through apiFetch.
  *
- * Ported from elysiumvault, with its two hard won behaviours kept:
- *
- *   1. The Clerk token is fetched fresh per request rather than cached.
- *      Session tokens expire every 60 seconds, so a cached one is wrong more
- *      often than it is right.
- *   2. Cold start waits for Clerk to rehydrate. Without it, a request fired
- *      during the first frames comes back 401 and looks like a real auth
- *      failure rather than a race.
+ * Ported from elysiumvault. Auth is a shared secret rather than a session
+ * token: this is a single user app, the phone is gated behind a PIN, and an
+ * identity provider was solving a problem it does not have. See
+ * backend/lib/auth.ts for the tradeoff that comes with that.
  *
  * Retries are GET only. Re-sending a slow but successful POST duplicates it,
  * and no amount of idempotency on the server makes that free to reason about.
@@ -33,21 +27,12 @@ export class ApiError extends Error {
   }
 }
 
-async function authToken(): Promise<string | null> {
-  const clerk = getClerkInstance();
-
-  // Up to eight seconds, which is generous, but the alternative is a spurious
-  // sign out screen on a cold launch over a slow connection.
-  for (let i = 0; i < 80 && !clerk.loaded; i++) {
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
-
-  try {
-    return (await clerk.session?.getToken()) ?? null;
-  } catch {
-    return null;
-  }
-}
+/**
+ * Resolved at bundle time, so it reaches the phone through an over the air
+ * update without a rebuild. There is nothing to await and no cold start race,
+ * which is the main practical win over a session token.
+ */
+const API_SECRET = process.env.EXPO_PUBLIC_API_SECRET ?? null;
 
 export type ApiFetchOptions = {
   method?: "GET" | "POST" | "PATCH" | "DELETE";
@@ -62,7 +47,7 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
   const { method = "GET", body, timeoutMs = 15000, anonymous = false } = options;
   const retries = options.retries ?? (method === "GET" ? 2 : 0);
 
-  const token = anonymous ? null : await authToken();
+  const token = anonymous ? null : API_SECRET;
 
   let lastError: unknown;
 

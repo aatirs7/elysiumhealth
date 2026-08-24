@@ -1,5 +1,3 @@
-import { ClerkProvider } from "@clerk/expo";
-import { tokenCache } from "@clerk/expo/token-cache";
 // Named exports, not default. Each weight is its own subpath so only the
 // faces actually used get bundled.
 import { IBMPlexMono_400Regular } from "@expo-google-fonts/ibm-plex-mono/400Regular";
@@ -26,8 +24,6 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 // Kills the white flash behind modals and during rotation. The default native
 // window background is white, which this app does not contain anywhere.
 SystemUI.setBackgroundColorAsync(theme.colors.bg).catch(() => {});
-
-const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -67,8 +63,7 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
-      <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <SafeAreaProvider>
             <StatusBar style="dark" />
@@ -82,7 +77,6 @@ export default function RootLayout() {
             />
           </SafeAreaProvider>
         </GestureHandlerRootView>
-      </QueryClientProvider>
-    </ClerkProvider>
+    </QueryClientProvider>
   );
 }
