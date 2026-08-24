@@ -1,0 +1,13 @@
+-- Intentionally a no op.
+--
+-- Drizzle generated `DROP INDEX "template_blocks_position_key"` because the
+-- schema no longer declares that unique index. The index is already gone:
+-- migration 0002 dropped it and replaced it with a DEFERRABLE constraint of
+-- the same name, for the reasons written there.
+--
+-- Running the generated statement would fail anyway, because the constraint
+-- owns its backing index and Postgres refuses to drop it directly.
+--
+-- This file exists so Drizzle's snapshot catches up with reality. Without it
+-- the same spurious drop is regenerated on every `db:generate`.
+SELECT 1;

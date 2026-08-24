@@ -1,0 +1,33 @@
+<svg width="937" height="320" viewBox="0 0 937 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="elysiumhealth">
+  <!--
+    Horizontal lockup. Mark, then wordmark.
+
+    The wordmark is real text, not outlines, so it can be typeset properly.
+    Instrument Serif is the app's display face, the same way ElysiumHome's
+    lockup uses Fraunces. Set as one lowercase word with no tracking: the
+    parent letterspaces an uppercase Inter wordmark, and doing that to a
+    lowercase serif would fight the face.
+
+    Fill is currentColor throughout so the lockup themes as one unit.
+
+    The wordmark is real text, so its width depends on Instrument Serif being
+    present. The 937 canvas leaves a 40 right margin matching the left when it
+    falls back to Georgia. Re-measure once the real face is installed.
+  -->
+  <g fill="currentColor">
+    <g transform="translate(40 85) scale(1.136)">
+      <g>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z"/>
+      <polygon points="5,66 15,60 25,60 35,66 25,72 15,72"/>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z" transform="translate(0 132) scale(1 -1)"/>
+      </g>
+      <g transform="translate(144 0) scale(-1 1)">
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z"/>
+      <polygon points="5,66 15,60 25,60 35,66 25,72 15,72"/>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z" transform="translate(0 132) scale(1 -1)"/>
+      </g>
+      <circle cx="72" cy="66" r="15"/>
+    </g>
+    <text x="252" y="196" font-family="Instrument Serif, Georgia, serif" font-size="104">elysiumhealth</text>
+  </g>
+</svg>

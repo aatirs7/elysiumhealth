@@ -1,0 +1,47 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "development",
+      "ios": {
+        "simulator": false,
+        "image": "sdk-55"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://elysiumhealth.vercel.app"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "ios": {
+        "image": "sdk-55"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://elysiumhealth.vercel.app"
+      }
+    },
+    "production": {
+      "channel": "production",
+      "autoIncrement": true,
+      "ios": {
+        "image": "sdk-55"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://elysiumhealth.vercel.app"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "elysiumventuresgroup@gmail.com"
+      }
+    }
+  }
+}

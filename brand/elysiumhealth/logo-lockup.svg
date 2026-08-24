@@ -1,0 +1,51 @@
+<svg width="1249" height="320" viewBox="0 0 1249 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ELYSIUM HEALTH">
+  <!--
+    ELYSIUM HEALTH lockup. The parent's flanking form: brackets either side of
+    the wordmark, so here the wordmark is what sits in the gap. The returned
+    circle belongs to mark.svg, where the gap is empty and needs filling.
+
+    Corrected from the parent's logo-full.svg, which was copied directly. Four
+    changes, all forced by the name being one character longer than CYBER:
+
+    Corrected from a straight copy of the parent's logo-full.svg. Nothing was
+    clipped in that copy, but the spacing had drifted, because ELYSIUM HEALTH
+    renders 46 wider than ELYSIUM CYBER at 64px on .32em tracking.
+
+    Measured, the parent sets the wordmark 41 clear of the left bracket and 38
+    clear of the right, inside symmetric margins of 164 and 165. The copy left
+    the right bracket at 1044, which the longer word pushed out to a gap of 56
+    against a right margin of 101, so the word sat visibly off centre between
+    the two brackets.
+
+    Three changes:
+
+    1. The right bracket moves to 1083.6 and the canvas to 1249. That restores
+       a 40 right gap and a 165 right margin, matching the parent.
+    2. Fill is currentColor, not #fff. This app is light first on #F1F4F0, so
+       a hardcoded white lockup would be invisible on its own background.
+    3. The bracket arms are paths rather than masked rects. Same shape, but no
+       ids, so two lockups on one page cannot collide. The original repeated a
+       fixed mask id per file, which is the bug the parent already had to
+       patch by hand in its React component.
+
+    Bracket geometry is otherwise unchanged: net scale 0.4125 on the 50 unit
+    grid, arms at x 164.5 and 1083.6, baseline y 138.5.
+
+    The wordmark is real text, so its width depends on Inter being present.
+    The numbers above were measured against the Helvetica fallback. Re-measure
+    if the gaps look wrong once Inter is installed.
+  -->
+  <g fill="currentColor">
+    <g transform="translate(164.5 138.5) scale(0.4125)">
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z"/>
+      <polygon points="5,66 15,60 25,60 35,66 25,72 15,72"/>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z" transform="translate(0 132) scale(1 -1)"/>
+    </g>
+    <text x="220" y="190" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="500" font-size="64" letter-spacing="20.48">ELYSIUM HEALTH</text>
+    <g transform="translate(1083.6 138.5) scale(-0.4125 0.4125)">
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z"/>
+      <polygon points="5,66 15,60 25,60 35,66 25,72 15,72"/>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z" transform="translate(0 132) scale(1 -1)"/>
+    </g>
+  </g>
+</svg>

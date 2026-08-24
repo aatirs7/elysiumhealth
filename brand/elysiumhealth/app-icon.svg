@@ -1,0 +1,27 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ElysiumHealth">
+  <!--
+    ElysiumHealth app icon. 1024 square, no text anywhere.
+
+    Light first, matching the app palette: bg #F1F4F0 with the #146B47 accent.
+    That also separates it on a home screen from ElysiumVault and ElysiumHome,
+    which are both near black grounds.
+
+    The mark is 620 wide, so everything meaningful sits inside the middle 80
+    percent and the furthest corner is 420 from centre against a 512 radius.
+    It survives the iOS squircle and an Android circular crop.
+  -->
+  <rect width="1024" height="1024" fill="#F1F4F0"/>
+  <g transform="translate(202 228) scale(4.306)" fill="#146B47">
+    <g>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z"/>
+      <polygon points="5,66 15,60 25,60 35,66 25,72 15,72"/>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z" transform="translate(0 132) scale(1 -1)"/>
+    </g>
+    <g transform="translate(144 0) scale(-1 1)">
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z"/>
+      <polygon points="5,66 15,60 25,60 35,66 25,72 15,72"/>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z" transform="translate(0 132) scale(1 -1)"/>
+    </g>
+    <circle cx="72" cy="66" r="15"/>
+  </g>
+</svg>

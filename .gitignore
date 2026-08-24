@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+.vercel/
+.expo/
+dist/
+ios/
+android/
+*.tsbuildinfo
+.DS_Store

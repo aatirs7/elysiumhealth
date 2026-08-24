@@ -1,0 +1,38 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ElysiumHealth">
+  <!--
+    ElysiumHealth mark. The Returned Circle.
+
+    Inherits the parent Elysium Cyber construction exactly: a facing bracket
+    pair, each bracket built from a square with a circular bite taken out of
+    its inner corner, a flat lozenge for the middle arm, and that square
+    mirrored for the lower arm. Hard geometry, flat fill, no strokes, no
+    gradients, mirror symmetry on both axes.
+
+    What changes is the gap. The parent subtracts a circle from every arm and
+    leaves the gap empty. Here the circle is returned to the gap, so the
+    negative becomes positive. Same geometry, given back.
+
+    The gap is 44 against the parent's 31, which is the widest it can open
+    before the disc starts to dominate and the pair stops reading as one mark.
+
+    Every fill is currentColor so one file themes rather than duplicating per
+    colour. No masks and no ids, so two marks on one page cannot collide. The
+    parent file uses masks with fixed ids and cannot make that promise.
+
+    Design grid is 144 wide by 132 tall. Scale 1.3182 puts the mark at the
+    parent's optical height inside the same 512 box, so the two sit together.
+  -->
+  <g transform="translate(161.1 169) scale(1.3182)" fill="currentColor">
+    <g>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z"/>
+      <polygon points="5,66 15,60 25,60 35,66 25,72 15,72"/>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z" transform="translate(0 132) scale(1 -1)"/>
+    </g>
+    <g transform="translate(144 0) scale(-1 1)">
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z"/>
+      <polygon points="5,66 15,60 25,60 35,66 25,72 15,72"/>
+      <path d="M0 0H50V20A30 30 0 0 0 20 50H0Z" transform="translate(0 132) scale(1 -1)"/>
+    </g>
+    <circle cx="72" cy="66" r="15"/>
+  </g>
+</svg>
