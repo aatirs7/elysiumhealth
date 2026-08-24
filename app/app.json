@@ -22,7 +22,7 @@
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleDisplayName": "Health",
+        "CFBundleDisplayName": "ElysiumHealth",
         "UIBackgroundModes": [
           "remote-notification"
         ]
