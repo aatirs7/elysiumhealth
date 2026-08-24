@@ -1,25 +1,30 @@
 import { router } from "expo-router";
-import { Button } from "@/components/Button";
-import { Card } from "@/components/Card";
+import { View } from "react-native";
+import { PillButton } from "@/components/controls";
+import { FloatingCard } from "@/components/FloatingCard";
 import { Screen } from "@/components/Screen";
-import { Text } from "@/components/Text";
-import { space } from "@/theme/layout";
+import { Type } from "@/components/Type";
+import { space } from "@/theme/tokens";
 
 export default function TrendsScreen() {
   return (
-    <Screen gap={space(3)}>
-      <Text variant="screenHeading">Trends</Text>
-      <Text variant="bodySmall" color="muted">
-        Not built yet. Weight, sleep, steps, resting heart rate and adherence
-        land here once the band is connected.
-      </Text>
+    <Screen title="Trends">
+      <FloatingCard>
+        <Type variant="title">Not built yet</Type>
+        <Type variant="caption" tone="muted">
+          Weight, sleep, steps, resting heart rate and calorie adherence land
+          here once the band is connected.
+        </Type>
+      </FloatingCard>
 
-      <Card>
-        <Text variant="label" color="muted">
-          Security
-        </Text>
-        <Button label="Lock" variant="quiet" onPress={() => router.replace("/lock")} />
-      </Card>
+      <FloatingCard opaque>
+        <View style={{ gap: space.md }}>
+          <Type variant="label" tone="text2">
+            Security
+          </Type>
+          <PillButton label="Lock" onPress={() => router.replace("/lock")} />
+        </View>
+      </FloatingCard>
     </Screen>
   );
 }

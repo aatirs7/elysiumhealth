@@ -1,56 +1,104 @@
-import type { ReactNode } from "react";
-import { ScrollView, View, type ViewStyle } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
+import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { MARGIN, space } from "@/theme/layout";
-import { makeStyles } from "@/theme/useTheme";
+import { Background } from "@/background/Background";
+import { space } from "@/theme/tokens";
+import { useTheme } from "@/theme/ThemeProvider";
+import { ThemeToggle } from "./ThemeToggle";
+import { Type } from "./Type";
 
 /**
- * Every screen goes through this. It owns the safe area, the horizontal
- * margin, and the background, so no screen implements its own page frame.
+ * The section screen shell: shader background, a small header (a quiet
+ * uppercase title, the theme toggle on the right, a back chevron only when the
+ * screen was pushed), and a scrolling body with the house gutter.
+ *
+ * The header title is deliberately NOT the bold moment. Each section's hero
+ * lives in its body, per the spec's one-bold-moment rule, so the header stays
+ * a whisper.
  */
-export type ScreenProps = {
-  children: ReactNode;
-  /** Drop the horizontal margin, for full bleed rows and bars. */
-  bleed?: boolean;
-  /** Scrollable content. Off by default so fixed screens cannot bounce. */
-  scroll?: boolean;
-  /** Vertical gap between direct children. */
-  gap?: number;
-  style?: ViewStyle;
-};
-
-const useStyles = makeStyles((t) => ({
-  root: {
-    flex: 1,
-    backgroundColor: t.colors.bg,
-  },
-  content: {
-    flexGrow: 1,
-  },
-}));
-
-export function Screen({ children, bleed = false, scroll = false, gap = space(3), style }: ScreenProps) {
-  const styles = useStyles();
+export function Screen({
+  title,
+  back = false,
+  children,
+}: {
+  title: string;
+  /** True only for pushed screens (Calendar). Tab screens have no back. */
+  back?: boolean;
+  children: React.ReactNode;
+}) {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const { t } = useTheme();
 
-  const inner: ViewStyle = {
-    paddingTop: insets.top,
-    paddingBottom: insets.bottom,
-    paddingHorizontal: bleed ? 0 : MARGIN,
-    gap,
-  };
-
-  if (scroll) {
-    return (
-      <ScrollView
-        style={styles.root}
-        contentContainerStyle={[styles.content, inner, style]}
-        keyboardShouldPersistTaps="handled"
+  return (
+    <Background>
+      <KeyboardAvoidingView
+        style={styles.fill}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        {children}
-      </ScrollView>
-    );
-  }
+        <View style={[styles.header, { paddingTop: insets.top + space.sm }]}>
+          {back ? (
+            <Pressable
+              onPress={() => router.back()}
+              hitSlop={12}
+              style={styles.side}
+              accessibilityLabel="Back"
+            >
+              <View style={[styles.chevron, { borderColor: t.text2 }]} />
+            </Pressable>
+          ) : (
+            <View style={styles.side} />
+          )}
+          <Type variant="label" tone="text2">
+            {title}
+          </Type>
+          <View style={[styles.side, styles.right]}>
+            <ThemeToggle />
+          </View>
+        </View>
 
-  return <View style={[styles.root, inner, style]}>{children}</View>;
+        <ScrollView
+          style={styles.fill}
+          contentContainerStyle={{
+            paddingHorizontal: space.gutter,
+            paddingBottom: space.xxl * 2,
+            gap: space.lg,
+          }}
+          keyboardShouldPersistTaps="handled"
+        >
+          {children}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </Background>
+  );
 }
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: space.gutter,
+    paddingBottom: space.lg,
+  },
+  side: { width: 40, height: 34, justifyContent: "center" },
+  right: { alignItems: "flex-end" },
+  /* A drawn chevron, same argument as the mic glyph: one shape does not
+     justify an icon package, and this one themes itself for free. */
+  chevron: {
+    width: 11,
+    height: 11,
+    borderLeftWidth: 2,
+    borderBottomWidth: 2,
+    transform: [{ rotate: "45deg" }],
+    marginLeft: 4,
+  },
+});

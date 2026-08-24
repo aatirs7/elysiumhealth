@@ -12,9 +12,10 @@ const ROOT = process.argv[2] ?? ".";
 const SKIP = new Set(["node_modules", ".expo", ".next", "dist", "ios", "android", ".git", "assets", "scripts"]);
 const ALLOW = new Set([
   "src/theme/tokens.ts",
-  // The palette test asserts that pure white and pure black are absent, so it
-  // has to name them. Allowing the file is correct, not a loophole.
-  "src/theme/__tests__/palette.test.ts",
+  // The theme contract test asserts that pure white and pure black are absent
+  // and that the spec evergreen fails on dark, so it has to name those hexes.
+  // Allowing the file is correct, not a loophole.
+  "src/theme/__tests__/tokens.test.ts",
 ]);
 const EXT = /\.(ts|tsx)$/;
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;

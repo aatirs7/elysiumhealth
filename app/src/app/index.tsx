@@ -2,7 +2,7 @@ import { Redirect } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { hasPin } from "@/lib/pin";
-import { theme } from "@/theme/tokens";
+import { useTheme } from "@/theme/ThemeProvider";
 
 /**
  * Boot gate.
@@ -11,6 +11,7 @@ import { theme } from "@/theme/tokens";
  * guessing. Guessing wrong would flash the wrong screen on every cold launch.
  */
 export default function Index() {
+  const { t } = useTheme();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -19,8 +20,8 @@ export default function Index() {
 
   if (!ready) {
     return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: theme.colors.bg }}>
-        <ActivityIndicator color={theme.colors.accent} />
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: t.bg.base }}>
+        <ActivityIndicator color={t.accent} />
       </View>
     );
   }

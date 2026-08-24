@@ -1,27 +1,35 @@
 import { Tabs } from "expo-router";
-import { textStyles } from "@/theme/typography";
-import { theme } from "@/theme/tokens";
+import { useTheme } from "@/theme/ThemeProvider";
+import { type } from "@/theme/tokens";
 
 /**
- * Four tabs. Profile and settings live behind a header avatar, not a fifth tab.
+ * Four tabs. Profile and settings live behind the header, not a fifth tab.
  *
- * Labels are text only. The spec's palette has no decorative colour, so an icon
- * set would have to carry meaning through shape alone anyway, and at that point
- * the word is clearer.
+ * The bar is transparent so the shader runs behind it. Labels are text only:
+ * the palette carries no decorative colour, so an icon set would have to work
+ * through shape alone, and at that point the word is clearer.
  */
 export default function TabsLayout() {
+  const { t } = useTheme();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.colors.ink,
-        tabBarInactiveTintColor: theme.colors.muted,
-        tabBarLabelStyle: textStyles.label,
+        tabBarActiveTintColor: t.accent,
+        tabBarInactiveTintColor: t.muted,
+        tabBarLabelStyle: {
+          fontSize: type.label.size,
+          letterSpacing: type.label.letterSpacing,
+          textTransform: "uppercase",
+        },
         tabBarStyle: {
-          backgroundColor: theme.colors.surface,
-          borderTopColor: theme.colors.line,
+          position: "absolute",
+          backgroundColor: t.card.fillSolid,
+          borderTopColor: t.line,
         },
         tabBarIconStyle: { display: "none" },
+        sceneStyle: { backgroundColor: "transparent" },
       }}
     >
       <Tabs.Screen name="index" options={{ title: "Today" }} />

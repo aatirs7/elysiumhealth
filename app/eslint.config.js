@@ -16,7 +16,10 @@ module.exports = defineConfig([
      * stopped firing entirely, which is why they are together now.
      */
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/lib/haptics.ts", "src/components/Text.tsx"],
+    // Type is the one place allowed to reach the raw Text primitive, haptics
+    // the one place allowed to import expo-haptics, and ThemeProvider the one
+    // place allowed to read the OS colour scheme.
+    ignores: ["src/lib/haptics.ts", "src/components/Type.tsx", "src/theme/ThemeProvider.tsx"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -25,12 +28,7 @@ module.exports = defineConfig([
             {
               name: "react-native",
               importNames: ["Text"],
-              message: "Use @/components/Text so the type scale and palette tokens are applied.",
-            },
-            {
-              name: "react-native",
-              importNames: ["useColorScheme"],
-              message: "There is no dark mode in v1. The palette is a single frozen theme.",
+              message: "Use @/components/Type so the type scale and theme tones are applied.",
             },
             {
               name: "expo-haptics",

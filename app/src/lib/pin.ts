@@ -1,3 +1,4 @@
+import * as LocalAuthentication from "expo-local-authentication";
 import * as Crypto from "expo-crypto";
 import * as SecureStore from "expo-secure-store";
 
@@ -63,4 +64,37 @@ export async function clearPin(): Promise<void> {
     SecureStore.deleteItemAsync(KEYS.salt).catch(() => {}),
     SecureStore.deleteItemAsync(KEYS.length).catch(() => {}),
   ]);
+}
+
+/**
+ * Face ID, when the hardware is present, enrolled, and a PIN already exists.
+ *
+ * The PIN is still the source of truth. Biometrics only skip typing it, they
+ * never replace it, so a failed or unavailable scan always falls back to the
+ * keypad rather than locking anyone out of their own phone.
+ */
+export async function canUseBiometrics(): Promise<boolean> {
+  try {
+    const [hardware, enrolled, pinSet] = await Promise.all([
+      LocalAuthentication.hasHardwareAsync(),
+      LocalAuthentication.isEnrolledAsync(),
+      hasPin(),
+    ]);
+    return hardware && enrolled && pinSet;
+  } catch {
+    return false;
+  }
+}
+
+export async function tryBiometrics(): Promise<boolean> {
+  try {
+    const result = await LocalAuthentication.authenticateAsync({
+      promptMessage: "Unlock Elysium",
+      fallbackLabel: "Use PIN",
+      disableDeviceFallback: true,
+    });
+    return result.success;
+  } catch {
+    return false;
+  }
 }

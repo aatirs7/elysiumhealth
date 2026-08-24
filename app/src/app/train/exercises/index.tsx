@@ -1,53 +1,27 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, TextInput, View } from "react-native";
-import { Card } from "@/components/Card";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { Field } from "@/components/controls";
+import { FloatingCard } from "@/components/FloatingCard";
 import { Screen } from "@/components/Screen";
-import { Text } from "@/components/Text";
-import { humanise, useExercises, type Exercise } from "@/lib/train/exercises";
+import { Type } from "@/components/Type";
 import { MOVEMENT_PATTERNS } from "@/lib/train/constants";
-import { RADIUS, space, TAP_TARGET } from "@/theme/layout";
-import { makeStyles, useTheme } from "@/theme/useTheme";
-import { textStyles } from "@/theme/typography";
+import { humanise, useExercises, type Exercise } from "@/lib/train/exercises";
+import { useTheme } from "@/theme/ThemeProvider";
+import { radius, space } from "@/theme/tokens";
 
 /**
  * The movement library.
  *
  * Filtering happens on the client. The whole library is one cached fetch, so
- * round tripping to the server for every keystroke would add latency to
- * something that is already in memory.
+ * round tripping for every keystroke would add latency to something that is
+ * already in memory.
  */
-const useStyles = makeStyles((t) => ({
-  search: {
-    ...textStyles.body,
-    color: t.colors.ink,
-    backgroundColor: t.colors.surface,
-    borderWidth: 1,
-    borderColor: t.colors.line,
-    borderRadius: RADIUS.lg,
-    paddingHorizontal: space(2),
-    minHeight: TAP_TARGET,
-    textAlign: "center",
-  },
-  chipRow: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: space(1) },
-  chip: {
-    paddingHorizontal: space(1.5),
-    paddingVertical: space(0.75),
-    borderRadius: RADIUS.sm,
-    borderWidth: 1,
-    borderColor: t.colors.line,
-    backgroundColor: t.colors.surface,
-  },
-  chipActive: { backgroundColor: t.colors.accent, borderColor: t.colors.accent },
-  centre: { alignItems: "center", justifyContent: "center", paddingVertical: space(6), gap: space(1) },
-}));
-
 export default function ExerciseLibraryScreen() {
-  const styles = useStyles();
-  const theme = useTheme();
+  const { t } = useTheme();
   const [query, setQuery] = useState("");
   const [pattern, setPattern] = useState<string | null>(null);
 
-  const { data, isLoading, error, refetch, isRefetching } = useExercises();
+  const { data, isLoading, error, refetch } = useExercises();
 
   const results = useMemo(() => {
     const all = data?.exercises ?? [];
@@ -65,19 +39,8 @@ export default function ExerciseLibraryScreen() {
   }, [data, query, pattern]);
 
   return (
-    <Screen gap={space(2)}>
-      <Text variant="screenHeading">Movements</Text>
-
-      <TextInput
-        style={styles.search}
-        value={query}
-        onChangeText={setQuery}
-        placeholder="Search"
-        placeholderTextColor={theme.colors.muted}
-        autoCorrect={false}
-        autoCapitalize="none"
-        returnKeyType="search"
-      />
+    <Screen title="Movements" back>
+      <Field value={query} onChangeText={setQuery} placeholder="Search" autoCorrect={false} autoCapitalize="none" />
 
       <View style={styles.chipRow}>
         {MOVEMENT_PATTERNS.map((p) => {
@@ -86,13 +49,19 @@ export default function ExerciseLibraryScreen() {
             <Pressable
               key={p}
               onPress={() => setPattern(active ? null : p)}
-              style={[styles.chip, active && styles.chipActive]}
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
+              style={[
+                styles.chip,
+                {
+                  backgroundColor: active ? t.accent : t.card.fill,
+                  borderColor: active ? t.accent : t.card.border,
+                },
+              ]}
             >
-              <Text variant="label" color={active ? "surface" : "muted"}>
+              <Type variant="label" style={{ color: active ? t.accentInk : t.muted }}>
                 {p}
-              </Text>
+              </Type>
             </Pressable>
           );
         })}
@@ -100,35 +69,35 @@ export default function ExerciseLibraryScreen() {
 
       {isLoading ? (
         <View style={styles.centre}>
-          <ActivityIndicator color={theme.colors.accent} />
+          <ActivityIndicator color={t.accent} />
         </View>
       ) : error ? (
-        <View style={styles.centre}>
-          <Text color="ember">{error.message}</Text>
-          <Text variant="bodySmall" color="muted" onPress={() => refetch()}>
-            Tap to retry
-          </Text>
-        </View>
+        <FloatingCard opaque>
+          <View style={{ gap: space.sm }}>
+            <Type variant="body" tone="accent">
+              {error.message}
+            </Type>
+            <Pressable onPress={() => refetch()}>
+              <Type variant="caption" tone="muted">
+                Tap to retry
+              </Type>
+            </Pressable>
+          </View>
+        </FloatingCard>
       ) : (
-        <FlatList
-          data={results}
-          keyExtractor={(item) => item.id}
-          refreshing={isRefetching}
-          onRefresh={refetch}
-          keyboardShouldPersistTaps="handled"
-          ItemSeparatorComponent={null}
-          ListEmptyComponent={
-            <View style={styles.centre}>
-              <Text color="muted">Nothing matches that.</Text>
-            </View>
-          }
-          ListHeaderComponent={
-            <Text variant="label" color="muted" style={{ paddingBottom: space(1) }}>
-              {results.length} of {data?.count ?? 0}
-            </Text>
-          }
-          renderItem={({ item }) => <ExerciseRow exercise={item} />}
-        />
+        <>
+          <Type variant="label" tone="text2">
+            {results.length} of {data?.count ?? 0}
+          </Type>
+          {results.slice(0, 60).map((x) => (
+            <ExerciseRow key={x.id} exercise={x} />
+          ))}
+          {results.length > 60 ? (
+            <Type variant="caption" tone="muted">
+              Showing the first 60. Narrow the search to see the rest.
+            </Type>
+          ) : null}
+        </>
       )}
     </Screen>
   );
@@ -136,12 +105,25 @@ export default function ExerciseLibraryScreen() {
 
 function ExerciseRow({ exercise }: { exercise: Exercise }) {
   return (
-    <Card style={{ marginBottom: space(1) }}>
-      <Text variant="body">{exercise.name}</Text>
-      <Text variant="monoSmall" color="muted">
-        {humanise(exercise.primaryMuscle)} · {exercise.equipment}
-        {exercise.isUnilateral ? " · unilateral" : ""}
-      </Text>
-    </Card>
+    <FloatingCard opaque padding={space.lg}>
+      <View style={{ gap: 2 }}>
+        <Type variant="body">{exercise.name}</Type>
+        <Type variant="monoSm" tone="muted">
+          {humanise(exercise.primaryMuscle)} · {exercise.equipment}
+          {exercise.isUnilateral ? " · unilateral" : ""}
+        </Type>
+      </View>
+    </FloatingCard>
   );
 }
+
+const styles = StyleSheet.create({
+  chipRow: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
+  chip: {
+    paddingHorizontal: space.md,
+    paddingVertical: space.sm,
+    borderRadius: radius.pill,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  centre: { alignItems: "center", justifyContent: "center", paddingVertical: space.xxl * 2 },
+});

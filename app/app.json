@@ -13,7 +13,7 @@
       "typedRoutes": true
     },
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#F1F4F0"
     },
@@ -22,10 +22,11 @@
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleDisplayName": "ElysiumHealth",
+        "CFBundleDisplayName": "Elysium",
         "UIBackgroundModes": [
           "remote-notification"
-        ]
+        ],
+        "NSFaceIDUsageDescription": "Elysium uses Face ID to unlock instead of typing your PIN."
       },
       "privacyManifests": {
         "NSPrivacyAccessedAPITypes": [
@@ -54,15 +55,10 @@
       "expo-router",
       "expo-font",
       "expo-secure-store",
+      "expo-local-authentication",
       "expo-sqlite",
       "expo-dev-client",
       "expo-web-browser",
-      [
-        "@clerk/expo",
-        {
-          "appleSignIn": false
-        }
-      ],
       [
         "expo-notifications",
         {
